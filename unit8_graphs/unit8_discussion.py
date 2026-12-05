@@ -107,6 +107,5 @@ def main():
     print(bfs(ireland_graph, "Letterkenney"))
 
 
-
 if __name__ == "__main__":
     main()
