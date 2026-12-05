@@ -17,56 +17,70 @@ from collections import deque
 
 
 def bfs(graph, start):
-    """
-    TODO (Student):
-    Implement Breadth-First Search (BFS).
+    # if start parameter is not in the graph then return None
+    if start not in graph:
+        return None
 
-    Requirements:
-    - Use a queue to manage traversal order.
-    - Track visited nodes to prevent revisiting nodes.
-    - Visit nodes level by level.
-    - Return the order in which nodes were visited.
+    # a queue follows the FIFO principle which ensures that nodes discovered earlier are processed before
+    # nodes that are discovered later
+    queue = deque([start])
 
-    Add comments explaining:
-    - Why a queue is used.
-    - Why neighbors are added to the queue.
-    - How BFS differs from depth-first traversal.
-    """
+    # tracking visited nodes to prevent revisiting nodes, which will also prevent infinite loops on cycles
+    visited = {start}
+    visit_order = []
 
-    pass
+    while queue:
+        # remove oldest node from the front of the queue
+        current_node = queue.popleft()
+        visit_order.append(current_node)
 
+        # neighbors are added to the queue in order to "schedule" them for exploration in the next level
+        # BFS differs from depth-first traversal because it explores all immediate neighbors before moving
+        # deeper, whereas depth-first hits the first neighbor it finds on each node and continues down that
+        # path until it can't go further
+        for neighbor in graph[current_node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+    return visit_order
 
 def main():
     print("=== UNIT 8: BREADTH-FIRST SEARCH ===")
 
-    # ===============================
-    # TODO (Student): CREATE A GRAPH
-    # ===============================
-    #
-    # Requirements:
-    # 1. Create a graph using an adjacency list.
-    # 2. Include at least 6 nodes.
-    # 3. Include multiple connections between nodes.
-    # 4. Clearly display the graph structure.
-    # 5. Use comments to explain what the nodes and edges represent.
-
     print("\n=== GRAPH STRUCTURE ===")
-    print("TODO: Create and display a graph.")
 
-    # ===============================
-    # TODO (Student): BFS TRAVERSAL
-    # ===============================
-    #
-    # Requirements:
-    # 1. Select a starting node.
-    # 2. Perform BFS traversal.
-    # 3. Display the traversal order.
-    # 4. Use comments to explain how BFS visits nodes level by level.
-    # 5. Add at least one additional node or edge
-    #    and demonstrate the updated traversal.
+    # this is a graph of cities in Ireland with weighted edges. The cities are the nodes, the edges
+    # are the routes connecting the cities, and the weights are approximate distances between the cities
+    ireland_graph = {
+        "Dublin": {"Belfast": 165, "Galway": 210, "Kilkenny": 130, "Cork": 260},
+        "Belfast": {"Dublin": 165, "Galway": 305},
+        "Galway": {"Belfast": 305, "Dublin": 210, "Limerick": 100},
+        "Kilkenny": {"Dublin": 130, "Limerick": 120, "Cork": 150},
+        "Limerick": {"Galway": 100, "Kilkenny": 120, "Cork": 100},
+        "Cork": {"Dublin": 260, "Kilkenny": 150, "Limerick": 100},
+    }
+
+    print("Graph of cities in Ireland with connected neighbors and distances:")
+    # display graph structure
+    for nodes, neighbors in ireland_graph.items():
+        print(f"{nodes}: {neighbors}")
+
+
 
     print("\n=== BFS TRAVERSAL ===")
-    print("TODO: Perform and explain BFS traversal.")
+
+    print("BFS traversal starting from Dublin:")
+    print(bfs(ireland_graph, "Dublin"))
+
+    # new city added and connected to Dublin
+    ireland_graph["Killeagh"] = {"Dublin": 248, "Cork": 30}
+    ireland_graph["Dublin"]["Killeagh"] = 248
+
+    # display new traversal order
+    print("\nBFS traversal starting from Dublin after adding new node:")
+    print(bfs(ireland_graph, "Dublin"))
+
 
     # ===============================
     # TODO (Student): EDGE CASES
@@ -84,7 +98,13 @@ def main():
     # Explain what happens in each case.
 
     print("\n=== EDGE CASE TESTS ===")
-    print("TODO: Demonstrate and explain edge cases.")
+
+    print("BFS traversal starting from Cork:")
+    print(bfs(ireland_graph, "Cork"))
+
+    print("\nBFS traversal starting from Letterkenney, which is not in the graph:")
+    # call bsf() with a start node that doesn't exist
+    print(bfs(ireland_graph, "Letterkenney"))
 
 
 
